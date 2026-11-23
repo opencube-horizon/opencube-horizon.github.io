@@ -139,7 +139,29 @@ For using a different type of memory backend, further modifications are necessar
 
 ### Scaling or Modifying Pod Counts
 
-To change the number of pods or services of the OpeNFAM deployment, modify the `server_deployment.yaml` file by adjusting the number of replicas per Memory (`openfam-mem`) or Metadata (`openfam-meta`) replica type.
+To change the number of pods or services of the OpenFAM deployment, modify the `server_deployment.yaml` file by adjusting the number of replicas per Memory (`openfam-mem`) or Metadata (`openfam-meta`) replica type.
+
+### Pinning to specific nodes
+
+By default, the linked OpenFAM deployment uses [`topologySpreadConstraints`](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/) to guarantee that, for example, two memory servers are not scheduled onto the same node. If you wish to restrict scheduling of some OpenFAM components, such as the memory servers, to one type of node, such as the HBM2e-enabled Rhea1 nodes, then you can use the [`nodeSelector`](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes/). An example is given below:
+
+```yaml
+- replicas: 1
+  name: openfam-mem
+  template:
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1 # allow only one pod per matched node type
+          topologyKey: kubernetes.io/hostname
+          [...]
+      nodeSelector:
+        processor: rhea1
+      [...]
+```
+
+> Note: The `nodeSelector` clause accepts label key-value pairs. The stated `processor` label is custom and manually set for OpenCUBE nodes. You can inspect all lables for a node by running `kubectl get nodes --show-labels`. Verify that the passed key-value pair matches at least one node!
+
+> Note: If you set `topologySpreadConstraints.maxSkew` to 1, then you need to verify that the `nodeSelector` clause matches as many nodes as you request replicas!
 
 ## Cluster Restart
 
