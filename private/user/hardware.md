@@ -4,19 +4,23 @@ The OpenCUBE testbed is currently equipped with eight compute nodes and one logi
 
 ## Overview
 
-| Node | CPU            | Memory    | HSN           | Accelerators   | OS               |
-|:-----|----------------|-----------|---------------|----------------|------------------|
-| cn01  | Ampere Altra  | 512GB DDR | HPE Slingshot |                | OpenSUSE Leap 16 |
-| cn02  | Ampere Altra  | 512GB DDR | HPE Slingshot |                | OpenSUSE Leap 16 |
-| cn03  | Ampere Altra  | 512GB DDR | HPE Slingshot | 1x Xilinx U55C | OpenSUSE Leap 16 |
-| cn04  | Ampere Altra  | 512GB DDR | HPE Slingshot | 1x Xilinx U55C | Talos v1.13.4    |
-| cn05  | AmpereOne     | 512GB DDR | HPE Slingshot | 1x Xilinx U55C | OpenSUSE Leap 16 |
-| cn06  | AmpereOne     | 512GB DDR | HPE Slingshot | 1x Xilinx U55C | OpenSUSE Leap 16 |
-| cn07  | AmpereOne     | 512GB DDR | HPE Slingshot |                | OpenSUSE Leap 16 |
-| cn08  | AmpereOne     | 512GB DDR | HPE Slingshot |                | OpenSUSE Leap 16 |
-| cn09  | SiPearl RHEA1 |  64GB HBM2e | HPE Slingshot |                | RedHat Enterprise Linux 10 |
-| cn10 | SiPearl RHEA1 |  64GB HBM2e | HPE Slingshot |                | RedHat Enterprise Linux 10 |
-| cn11 | SiPearl RHEA1 |  64GB HBM2e | HPE Slingshot |                | RedHat Enterprise Linux 10 |
+| Node | CPU            | Memory                   | HSN           | Accelerators   | Local Storage | OS               |
+|:-----|----------------|--------------------------|---------------|----------------|---------------|-----------------|
+| cn01 | Ampere Altra  | 512GiB DDR                | HPE Slingshot |                |      2TB NVMe | OpenSUSE Leap 16 |
+| cn02 | Ampere Altra  | 512GiB DDR                | HPE Slingshot |                |      2TB NVMe | OpenSUSE Leap 16 |
+| cn03 | Ampere Altra  | 512GiB DDR                | HPE Slingshot |    Xilinx U55C |      2TB NVMe | OpenSUSE Leap 16 |
+| cn04 | Ampere Altra  | 512GiB DDR                | HPE Slingshot |    Xilinx U55C |      2TB NVMe | Talos v1.13.4    |
+| cn05 | AmpereOne     | 512GiB DDR                | HPE Slingshot |    Xilinx U55C |   2x 2TB NVMe | OpenSUSE Leap 16 |
+| cn06 | AmpereOne     | 512GiB DDR                | HPE Slingshot |    Xilinx U55C |   2x 2TB NVMe | OpenSUSE Leap 16 |
+| cn07 | AmpereOne     | 512GiB DDR                | HPE Slingshot |                |   2x 2TB NVMe | OpenSUSE Leap 16 |
+| cn08 | AmpereOne     | 512GiB DDR                | HPE Slingshot |                |   2x 2TB NVMe | OpenSUSE Leap 16 |
+| cn09 | SiPearl RHEA1 |  64GiB HBM2e, 16GiB DDR5  | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn10 | SiPearl RHEA1 |  64GiB HBM2e, 16GiB DDR5  | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn11 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn12 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn13 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn14 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn15 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
 
 ## Network
 
@@ -39,6 +43,6 @@ Five Xilinx U55C FPGAs are installed in the testbed. Their location is provided 
 
 ## Operating System
 
-The final OpenCUBE deployment will use the Talos Operating System. Currently, only `cn04` uses Talos. Nodes `cn{01-08}` use OpenSUSE Leap 16, nodes `cn{09-11}` use RedHat Enterprise Linux 10.
+The final OpenCUBE deployment will use the Talos Operating System. Currently, only `cn04` uses Talos. Nodes `cn{01-08}` use OpenSUSE Leap 16, nodes `cn{09-15}` use RedHat Enterprise Linux 10.
 
-Note that raw SSH login is only possible to the OpenSUSE Leap systems. For system access to the final, Talos-based deployment, refer to [System Access](../system-access/overview).
+Note that raw SSH login is only possible to the non-Talos systems. For system access to the final, Talos-based deployment, refer to [System Access](../system-access/overview).
