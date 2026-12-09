@@ -114,6 +114,36 @@ Refer to [job.yaml](../job.yaml) for an example Volcano Job description.
 MPI launchers such as the Open MPI-provided `mpirun` contain many options for tuning how applications are launched onto the available hosts/nodes. The example application listed in [job.yaml](../job.yaml) uses the launch option `--map-by ppr:1:node`, which launches one MPI process on each available node. This is useful for MPI+OpenMP-style workloads.  Workloads using raw MPI may want to omit this option to spawn as many MPI processes as each node has processors.
 Refer to the Open MPI [`mpirun` documentation](https://docs.open-mpi.org/en/v5.0.x/man-openmpi/man1/mpirun.1.html) for more information.
 
+#### NUMA pinning
+
+The `rt-mpi` baseimage includes `numactl`, which can be used to perform NUMA pinning. This can be useful to pin applications to HBM or DDR on Rhea1-nodes, for example.
+
+First, make sure your container uses the OpenCUBE SecureComputing profile:
+
+```yaml
+apiVersion: v1
+kind: Pod
+[...]
+spec:
+  securityContext:
+    seccompProfile:
+      type: Localhost
+      localhostProfile: profiles/opencube.json
+```
+
+Next, check the NUMA topology via:
+
+```bash
+$ numactl -hardware
+available: 8 nodes (0-7)
+node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+node 0 size: 65387 MB
+node 0 free: 61333 MB
+[...]
+```
+
+Refer to TBD for more details on the NUMA configurations per node type.
+
 ### Storage
 
 By default, no persistent storage is attached to Pods in general and Volcano Jobs in specific. For durable data export, you can either: 

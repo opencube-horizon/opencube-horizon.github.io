@@ -2,6 +2,8 @@ apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
 metadata:
   name: lm-mpi-job
+  annotations:
+    vni: "true"
 spec:
   minAvailable: 3
   schedulerName: volcano
@@ -33,12 +35,21 @@ spec:
                       --map-by 'ppr:1:node' \
                       --hostfile /etc/volcano/mpiworker.host \
                       /opt/osu/mpi/collective/osu_alltoall -m :65536 -i 100
-              image: harbor.pt.horizon-opencube.eu/baseimages/rt-mpi:latest
+              image: registry.pt.horizon-opencube.eu/baseimages/rt-mpi:latest
               name: mpilauncher
               ports:
                 - containerPort: 2022
                   name: mpijob-port
               workingDir: /home
+              securityContext:
+                seccompProfile:
+                  type: Localhost
+                  localhostProfile: profiles/opencube.json
+              resources:
+                requests:
+                  smarter-devices/cxi0: "1"
+                limits:
+                  smarter-devices/cxi0: "1"
           restartPolicy: OnFailure
     - replicas: 2
       name: mpiworker
@@ -58,7 +69,7 @@ spec:
                 - -f
                 - /opt/ssh/sshd_config 
                 - -D
-              image: harbor.pt.horizon-opencube.eu/example-apps/osu:latest
+              image: registry.pt.horizon-opencube.eu/example-apps/osu:latest
               name: mpiworker
               ports:
                 - containerPort: 2022
@@ -67,6 +78,15 @@ spec:
               volumeMounts:
                 - name: tmp
                   mountPath: /dev/shm
+              securityContext:
+                seccompProfile:
+                  type: Localhost
+                  localhostProfile: profiles/opencube.json
+              resources:
+                requests:
+                  smarter-devices/cxi0: "1"
+                limits:
+                  smarter-devices/cxi0: "1"
           volumes:
             - name: tmp
               emptyDir:

@@ -2,6 +2,8 @@ apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
 metadata:
   name: lm-mpi-job
+  annotations:
+    vni: "true"
 spec:
   minAvailable: 3
   schedulerName: volcano
@@ -47,6 +49,15 @@ spec:
               volumeMounts:
                 - name: home
                   mountPath: /home/mounted
+              securityContext:
+                seccompProfile:
+                  type: Localhost
+                  localhostProfile: profiles/opencube.json
+              resources:
+                requests:
+                  smarter-devices/cxi0: "1"
+                limits:
+                  smarter-devices/cxi0: "1"
           restartPolicy: OnFailure
     - replicas: 2
       name: mpiworker
@@ -75,6 +86,15 @@ spec:
               volumeMounts:
                 - name: tmp
                   mountPath: /dev/shm
+              securityContext:
+                seccompProfile:
+                  type: Localhost
+                  localhostProfile: profiles/opencube.json
+              resources:
+                requests:
+                  smarter-devices/cxi0: "1"
+                limits:
+                  smarter-devices/cxi0: "1"
           volumes:
             - name: tmp
               emptyDir:
