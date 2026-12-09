@@ -75,4 +75,4 @@ Each VNI Claim is automatically associated with a corresponding VNI. VNI Claims 
 
 ## Examples
 
-TBD
+Refer to [job.yaml](../../mpi/job.yaml) for an example Volcano MPI Job using Slingshot.
