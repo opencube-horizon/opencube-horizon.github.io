@@ -40,9 +40,9 @@ The first namespace is meant as a "private" namespace for individual users. The 
 ### Access from Login Container
 
 After logging into a login container, the pre-installed `kubectl` is already fully configured to provide access to the `ns-$USERNAME` namespace.
-Access to group namespaces requires a full login. Refer to the [Local Usage](#local-usage) Guide on how to set up a OIDC-login.
+Access to group namespaces requires a full login. Refer to [Non-Browser-based login](#non-browser-based-login) on how to set up a OIDC-login.
 
-### Access from local machine
+### Access via OIDC
 
 Access from a local machine uses Open-ID Connect (OIDC) for authentication. `kubectl` supports the OAuth2-Flow, but requires an external plugin.
 
@@ -54,9 +54,19 @@ Next, install `oidc-login` using krew:
 kubectl krew install oidc-login
 ```
 
-Create a user `oidc` (adapt the name as you see fit) and point it to the OpenCUBE IDM:
+If on MacOS, you can also use Homebrew:
 ```bash
-kubectl config set-credentials oidc \
+brew install kubelogin
+```
+
+Next, create a cluster, configure the OIDC credentials, create a context, and activate it. Make sure to pass in your K8s username which you received during onboarding:
+```bash
+K8S_USERNAME="..."
+
+kubectl config set-cluster opencube \
+	--server=https://api.compute.pt.horizon-opencube.eu
+
+kubectl config set-credentials opencube-oidc \
 	--exec-api-version=client.authentication.k8s.io/v1 \
 	--exec-interactive-mode=Never \
 	--exec-command=kubectl \
@@ -65,23 +75,13 @@ kubectl config set-credentials oidc \
 	--exec-arg="--oidc-issuer-url=https://idm.horizon-opencube.eu/oauth2/openid/kubernetes" \
 	--exec-arg="--oidc-client-id=kubernetes" \
 	--exec-arg="--skip-open-browser"
-```
 
-Receive the cluster information from TODO.
+kubectl config set-context opencube \
+	--cluster=opencube \
+	--user=opencube-oidc \
+	--namespace=ns-$K8S_USERNAME
 
-Create a context for the OpenCUBE cluster:
-
-```bash
-kubectl config set-context oidc@virtual-talos \
-	--user oidc \
-	--cluster virtual-talos \
-	--namespace ns-<your-username>
-```
-
-Lastly, set it as the current context:
-
-```bash
-kubectl config use-context oidc@virtual-talos
+kubectl config use-context opencube
 ```
 
 You should now be able to log in:
@@ -95,7 +95,37 @@ Username    oidc:12346789-1234-1234-1234-1234567890AB
 Groups      [oidc:group1 oidc:group2 system:authenticated]
 ```
 
-When using a login container (or the OpenCUBE login node), use SSH port tunneling to tunnel the `localhost:8000` server to your machine via `ssh -L 8000:localhost:8000 [...]`.
-
 > Note: Your Username as reported by `kubectl` will _not_ be your human-readable username, but instead a UUID.
 
+
+#### Non-Browser-based login
+
+If you want to perform the full OIDC login inside a container or a remote server, use the following `opencube-oidc` credential configuration:
+
+```bash
+kubectl config set-credentials opencube-oidc \
+	--exec-api-version=client.authentication.k8s.io/v1 \
+	--exec-interactive-mode=IfAvailable \
+	--exec-command=kubectl \
+	--exec-arg=oidc-login \
+	--exec-arg=get-token \
+	--exec-arg=--oidc-issuer-url=https://idm.horizon-opencube.eu/oauth2/openid/kubernetes \
+	--exec-arg=--oidc-client-id=kubernetes \
+	--exec-arg=--grant-type=authcode-keyboard \
+	--exec-arg=--oidc-redirect-url=https://api.compute.pt.horizon-opencube.eu/kubelogin/code \
+	--exec-arg=--oidc-auth-request-extra-params=response_mode=fragment
+```
+
+> Note: Install kubectl and kubelogin/oidc-login as per above.
+
+Upon login, you will be given an URL to the OpenCUBE IDM, which you can open in your local browser. After finishing the IDM login flow, paste the code you will be prompted back into the terminal:
+
+```bash
+$ kubectl auth whoami
+Please visit the following URL in your browser: https://idm.horizon-opencube.eu/[...]
+Enter code: <enter-code-here>
+
+ATTRIBUTE   VALUE
+Username    oidc:12346789-1234-1234-1234-1234567890AB
+Groups      [oidc:group1 oidc:group2 system:authenticated]
+```
