@@ -87,7 +87,7 @@ kubectl config use-context opencube
 You should now be able to log in:
 
 ```bash
-% kubectl --user oidc --cluster virtual-talos auth whoami
+% kubectl auth whoami
 Please visit the following URL in your browser: http://localhost:8000/
 [.. follow the steps outlined in the browser ..]
 ATTRIBUTE   VALUE
