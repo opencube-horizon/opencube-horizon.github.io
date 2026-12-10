@@ -45,4 +45,4 @@ Five Xilinx U55C FPGAs are installed in the testbed. Their location is provided 
 
 The final OpenCUBE deployment will use the Talos Operating System. Currently, only `cn04` uses Talos. Nodes `cn{01-08}` use OpenSUSE Leap 16, nodes `cn{09-15}` use RedHat Enterprise Linux 10.
 
-Note that raw SSH login is only possible to the non-Talos systems. For system access to the final, Talos-based deployment, refer to [System Access](../system-access/overview).
+Note that raw SSH login is only possible to the non-Talos systems. For system access to the final, Talos-based deployment, refer to [System Access](../system-access).
