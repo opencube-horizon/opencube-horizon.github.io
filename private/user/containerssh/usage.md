@@ -95,4 +95,4 @@ NAME                         READY   STATUS      RESTARTS      AGE
 containerssh-user-wcfm2   1/1     Running     0             2m4s
 ```
 
-Refer to [Access](../../system-access/overview.md) for information on `kubectl` usage.
+Refer to [Access](../../system-access) for information on `kubectl` usage.
