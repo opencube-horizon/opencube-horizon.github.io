@@ -30,9 +30,11 @@ The Kubernetes API of the OpenCUBE compute cluster is `https://api.compute.pt.ho
 
 ### What you need
 
-- `kubectl`, a recent version (1.36 or newer).
-- `kubelogin`, the `kubectl` plugin `oidc-login` from [int128/kubelogin](https://github.com/int128/kubelogin), which performs the OpenCUBE login. Some Linux distributions ship a different program called `kubelogin` (Azure's), which does not work here.
-- Your OpenCUBE user name, and the names of your groups (see [Namespaces](#namespaces)).
+- `kubectl` (version >= 1.36)
+- `kubelogin`, also known as `oidc-login`, from [int128/kubelogin](https://github.com/int128/kubelogin)
+- Your OpenCUBE user name, and the names of your groups (see [Namespaces](#namespaces))
+
+> Note: Some Linux distributions ship a `kubelogin` from Azure as opposed to [int128/kubelogin](https://github.com/int128/kubelogin) The Azure version does not work for OpenCUBE! 
 
 ### Namespaces
 
@@ -45,25 +47,34 @@ The first namespace is meant as a "private" namespace for individual users. The 
 
 ### Installing kubectl and kubelogin
 
-Use one of the following ways.
+You can either use your local package manager or directly download the binaries.
 
-**With krew** (the `kubectl` plugin manager): install `kubectl` from your distribution or as described in the [Kubernetes documentation](https://kubernetes.io/docs/tasks/tools/), then [`krew`](https://krew.sigs.k8s.io/docs/user-guide/setup/install/), then the plugin:
+#### Via Package Manager
+
+First, install `kubectl` from your distribution or as described in the [Kubernetes documentation](https://kubernetes.io/docs/tasks/tools/).
+
+Next, install the `kubectl` plugin manager [`krew`](https://krew.sigs.k8s.io/docs/user-guide/setup/install/) as per their install guide. 
+
+Finally, install the `oidc-login` plugin:
 
 ```bash
 kubectl krew install oidc-login
 ```
 
-**With Homebrew** (macOS or Linux):
+##### Homebrew
 
+On macOS and Linux systems running homebrew, you can run:
 ```bash
 brew install kubernetes-cli kubelogin
 ```
 
-**Manually**, without any package manager, e.g. on the login node or in a login container. This downloads both programs, checks them against the published checksums and installs them into `~/.local/bin`:
+#### Without Package Manager
+
+If you do not want to use a package manager, such as a container or the login node, then run the following script. This downloads both programs, checks them against the published checksums and installs them into `~/.local/bin`:
 
 ```bash
 mkdir -p ~/.local/bin && export PATH=~/.local/bin:$PATH
-os=$(uname -s | tr '[:upper:]' '[:lower:]')                          # linux or darwin
+os=$(uname -s | tr '[:upper:]' '[:lower:]')
 arch=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 sha256() { if command -v sha256sum >/dev/null; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
 cd "$(mktemp -d)"
@@ -79,10 +90,10 @@ curl -fsSLO https://github.com/int128/kubelogin/releases/download/$v/kubelogin_$
 curl -fsSLO https://github.com/int128/kubelogin/releases/download/$v/kubelogin_${os}_$arch.zip.sha256
 sha256 -c kubelogin_${os}_$arch.zip.sha256 && unzip -o -q kubelogin_${os}_$arch.zip kubelogin \
   && install -m 0755 kubelogin ~/.local/bin/kubectl-oidc_login
-cd ~
+cd -
 ```
 
-If `~/.local/bin` is not yet on your `PATH` in new shells, add `export PATH=~/.local/bin:$PATH` to your `~/.bashrc` (or `~/.zshrc`).
+If `~/.local/bin` is not yet on your `PATH`, add `export PATH=~/.local/bin:$PATH` to your `~/.bashrc` (or `~/.zshrc`) and reload your shell or reimport your shell RC files.
 
 Check both:
 
@@ -133,7 +144,8 @@ Groups      [oidc:group1 oidc:group2 system:authenticated]
 
 ### Setup on the login node or in a login container
 
-Without a browser on the same machine, `kubectl` prints the login URL, which you open in the browser on your own computer. After the login, the browser shows a page with a login code, which you paste into the terminal. Install `kubectl` and `kubelogin` as described [above](#installing-kubectl-and-kubelogin) (manually, if no package manager is available), replace the user name and run:
+Without a browser on the same machine, `kubectl` prints the login URL, which you open in the browser on your own computer. After the login, the browser shows a page with a login code, which you paste into the terminal.
+Manually install `kubectl` and `kubelogin` as described [above](#without-package-manager), replace the user name and run:
 
 ```bash
 OPENCUBE_USER="..."    # your OpenCUBE user name
@@ -184,8 +196,7 @@ After a successful login, `kubectl` reuses the token until it expires and then r
 rm -rf ~/.kube/cache/oidc-login
 ```
 
-## Dashboard
+## Next steps
 
-The Kubernetes dashboard [Headlamp](https://headlamp.dev) is available at <https://dashboard.compute.pt.horizon-opencube.eu>, from the same networks as the Kubernetes API. Sign in with your OpenCUBE account; you have the same permissions as with `kubectl`.
-
-Since you cannot list the namespaces of the cluster, add your namespaces once: in Headlamp's settings, select the cluster `p1` and enter `ns-$OPENCUBE_USER` and `ns-group-$OPENCUBE_GROUPNAME` (each of your groups) under **Allowed namespaces**. Headlamp then shows the resources in these namespaces. The setting is stored in your browser.
+For general information on scheduling workflows, refer to [Scheduling Workflows](../k8s/workflows). If you want to schedule an MPI workflow, refer to [MPI](../mpi/mpi).
+For an overview of your cluster resources, refer to the cluster [Dashboard](../k8s/dashboard).
