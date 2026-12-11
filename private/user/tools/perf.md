@@ -8,18 +8,7 @@ The Linux `perf_event` subsystem distinguishes access levels on the basis of the
 
 ## Usage
 
-First, make sure your container uses the OpenCUBE SecureComputing profile:
-
-```yaml
-apiVersion: v1
-kind: Pod
-[...]
-spec:
-  securityContext:
-    seccompProfile:
-      type: Localhost
-      localhostProfile: profiles/opencube.json
-```
+First, make sure your container uses the OpenCUBE SecureComputing profile. Either do not specify any `seccompProfile`, which will allow the cluster to automatically add it, or manually add the profile as outlined in [seccomp Profiles](../../k8s/workflows/#seccomp-profile).
 
 You can use `perf_event` either via the C interface or via the `perf` utility. The latter is restricted to monitoring of specific processes either directly or via the `--pid` parameter:
 

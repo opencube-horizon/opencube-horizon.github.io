@@ -8,13 +8,14 @@ There are some basic restrictions that are applied to all workflows.
 
 ### User Namespaces
 
-OpenCUBE enforces the use of [User Namespaces](https://kubernetes.io/docs/tasks/configure-pod-container/user-namespaces) for all Kubernetes pods. This requires the setting `spec.hostUsers: false`. Workflows that do not set this setting will be rejected with the following message:
+OpenCUBE enforces the use of [User Namespaces](https://kubernetes.io/docs/tasks/configure-pod-container/user-namespaces) for all Kubernetes pods. This requires the setting `spec.hostUsers: false`. Workflows that set `spec.hostUsers: true` will be rejected.
 
 ```
 The pods "test" is invalid: : ValidatingAdmissionPolicy 'require-user-namespaces' with binding 'require-user-namespaces' denied request: Pods must set spec.hostUsers to false.
 ```
 
-The following pod description is an example on how to set this setting:
+You do not need to explicitly set this flag as it will be automatically set when omitted.
+If you want to manually ad it, refer to the following example:
 
 ```yaml
 apiVersion: v1
@@ -72,3 +73,23 @@ spec:
 ```
 
 Note that the `runAs{User,Group}` settings can be set to arbitrary, non-zero IDs. Refer to [Storage](../../storage/storage) for a discussion on ID impact. Given that this pod does not run as root, you cannot perform several operations that may be usualy expected within pods, such as manually starting a SSHD or installing packages.
+
+## seccomp Profile
+
+The OpenCUBE cluster provides a custom seccomp profile via a `localhostProfile` at `profiles/opencube.json`. This profile enables:
+
+- access to the Linux `perf` subsystem
+- access to `numactl` for NUMA-aware workloads
+
+This profile is automatically added to your workloads. If you want to manually set it, use the following workload description:
+
+```yaml
+apiVersion: v1
+kind: Pod
+[...]
+spec:
+  securityContext:
+    seccompProfile:
+      type: Localhost
+      localhostProfile: profiles/opencube.json
+```
