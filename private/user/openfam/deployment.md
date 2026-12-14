@@ -55,7 +55,7 @@ spec:
   - from:
     - namespaceSelector:
         matchLabels:
-          kubernetes.io/metadata.name: openfam
+          kubernetes.io/metadata.name: $(kubectl config view --minify -o jsonpath='{.contexts[0].context.namespace}')
 EOF
 kubectl patch networkpolicy openfam-server \
     --patch-file "$TMPFILE_FAM"
@@ -65,6 +65,8 @@ unset TMPFILE_FAM
 
 Currently, OpenFAM is deployed as a Volcano Job using the Service plugin. By default, Volcano creates a service with an Ingress NetworkPolicy which only allows ingress traffic from pods within that Volcano Job. The patch above modifies the NetworkPolicy to allow traffic from all pods within the used namespace.
 Without this patch, a client application will be unable to connect to the OpenFAM cluster.
+
+> Note: The command `kubectl config view --minify -o jsonpath='{.contexts[0].context.namespace}'` fetches the namespace of your current `kubectl` context. Feel free to exchange this to any namespace you have access to, for exapmle your `ns-group-$OPENCUBE_GROUP` namespace.
 
 > You may also remove the entire `namespaceSelector` and patch with an empty `ingress:` label. This will allow anyone on the cluser to connect to your OpenFAM cluster instance! Adding a second `matchLabel` will not work as these labels are ANDed together. Consider using set-based selectors. These have not been tested yet.
 
@@ -155,9 +157,11 @@ By default, the linked OpenFAM deployment uses [`topologySpreadConstraints`](htt
           topologyKey: kubernetes.io/hostname
           [...]
       nodeSelector:
-        processor: rhea1
+        horizon-opencube.eu/processor: rhea1
       [...]
 ```
+
+Refer to [Kubernetes Nodes](../../k8s/nodes) for more information about avaiable node labels.
 
 > Note: The `nodeSelector` clause accepts label key-value pairs. The stated `processor` label is custom and manually set for OpenCUBE nodes. You can inspect all lables for a node by running `kubectl get nodes --show-labels`. Verify that the passed key-value pair matches at least one node!
 

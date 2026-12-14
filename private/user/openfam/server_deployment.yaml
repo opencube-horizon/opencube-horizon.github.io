@@ -2,7 +2,6 @@ apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
 metadata:
   name: openfam-server
-  namespace: openfam
 spec:
   minAvailable: 1
   schedulerName: volcano
