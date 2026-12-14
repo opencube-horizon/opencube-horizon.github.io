@@ -5,6 +5,7 @@
 	* [Customization](containerssh/customization.md)
 * K8s
 	* [Dashboard](k8s/dashboard.md)
+	* [Nodes](k8s/nodes.md)
 	* [Scheduling Workflows](k8s/workflows.md)
 * [Slingshot](slingshot/slingshot.md)
 * [Storage](storage/storage.md)
