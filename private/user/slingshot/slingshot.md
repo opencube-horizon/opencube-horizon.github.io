@@ -1,6 +1,4 @@
-# Slingshot
-
-> Note: Slingshot has not yet been enabled on the Talos-deployment. (2026-09-10)
+# Slingshot High-Speed-Network overview
 
 OpenCUBE provides access to the high-speed RDMA network Slingshot, which offers 200Gbit/s line speed. In order to use Slingshot, several components are involved:
 
@@ -30,6 +28,8 @@ The Slingshot NIC Cassini can be accessed via `libcxi`. The OpenCUBE base images
 ## libfabric
 
 Libfabric is the core interface to use Slingshot from applications. Applications that target Slingshot, such as MPI or OpenFAM applications, must eventually target libfabric! The OpenCUBE-provided MPI images include a compatible libfabric + MPI stack.
+
+> **Note:** Please ensure that you set the environment variable `CXIP_SKIP_AMA_CHECK=true`. Without this variable, libfabric will fail to properly initialise. This variable is set by default on all OpenCUBE base images. You can verify its existence via the `env` command.
 
 ## Slingshot VNIs
 
@@ -71,7 +71,7 @@ vni-claim-test   1h
 
 Each VNI Claim is automatically associated with a corresponding VNI. VNI Claims can be redeemd within resources by setting the `vni: $NAME` annotation: Every application redeeming that claim will get access to that same VNI and can therefore communicate via Slingshot.
 
-> Note: The `metadata.name` refers to the name of the Kubernetes-facing VniClaim resource. The `spec.name` identifies the actual VNI! Always annotate resources with the `spec.name` entry.
+> **Note**: The `metadata.name` refers to the name of the Kubernetes-facing VniClaim resource. The `spec.name` identifies the actual VNI! Always annotate resources with the `spec.name` entry.
 
 ## Examples
 
