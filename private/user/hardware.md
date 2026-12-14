@@ -14,13 +14,13 @@ The OpenCUBE testbed is currently equipped with eight compute nodes and one logi
 | cn06 | AmpereOne     | 512GiB DDR                | HPE Slingshot |    Xilinx U55C |   2x 2TB NVMe | OpenSUSE Leap 16 |
 | cn07 | AmpereOne     | 512GiB DDR                | HPE Slingshot |                |   2x 2TB NVMe | OpenSUSE Leap 16 |
 | cn08 | AmpereOne     | 512GiB DDR                | HPE Slingshot |                |   2x 2TB NVMe | OpenSUSE Leap 16 |
-| cn09 | SiPearl RHEA1 |  64GiB HBM2e, 16GiB DDR5  | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
-| cn10 | SiPearl RHEA1 |  64GiB HBM2e, 16GiB DDR5  | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
-| cn11 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
-| cn12 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
-| cn13 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
-| cn14 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
-| cn15 | SiPearl RHEA1 |  64GiB HBM2e, 256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn09 | SiPearl Rhea1<br>(EVB1) |  64GiB HBM2e<br>16GiB DDR5  | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn10 | SiPearl Rhea1<br>(EVB1) |  64GiB HBM2e<br>16GiB DDR5  | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn11 | SiPearl Rhea1<br>(EVB2) |  64GiB HBM2e<br>256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn12 | SiPearl Rhea1<br>(EVB2) |  64GiB HBM2e<br>256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn13 | SiPearl Rhea1<br>(EVB2) |  64GiB HBM2e<br>256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn14 | SiPearl Rhea1<br>(EVB2) |  64GiB HBM2e<br>256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
+| cn15 | SiPearl Rhea1<br>(EVB2) |  64GiB HBM2e<br>256GiB DDR5 | HPE Slingshot |                |      1TB NVMe | RedHat Enterprise Linux 10 |
 
 ## Network
 
