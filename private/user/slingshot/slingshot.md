@@ -31,6 +31,12 @@ Libfabric is the core interface to use Slingshot from applications. Applications
 
 > **Note:** Please ensure that you set the environment variable `CXIP_SKIP_AMA_CHECK=true`. Without this variable, libfabric will fail to properly initialise. This variable is set by default on all OpenCUBE base images. You can verify its existence via the `env` command.
 
+## MPI
+
+MPI workloads running with an MPI compiled with libfabric support should work seamlessly. The OpenCUBE MPI baseimages include a functioning MPI implementation using libfabric.
+
+> **Note:** It may be necessary to export the `CXIP_SKIP_AMA_CHECK=true` variable if the host environment is not included. For Open MPI, use `-x CXIP_SKIP_AMA_CHECK=true`, for MPICH, use `--env CXIP_SKIP_AMA_CHECK=true`.
+
 ## Slingshot VNIs
 
 Slingshot uses the concept of Virtual Networks and their associated Virtual Network IDs (VNIs). Similar to classical VLANs, a VNI identifies a segregated, virtual network domain that is used to securely communicate between applications and nodes. 
