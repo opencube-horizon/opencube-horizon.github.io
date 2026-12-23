@@ -78,8 +78,17 @@ You can check the SSH sessions by listing entries in the `ControlPath`:
 
 ```bash
 % ls -lAh ~/.ssh/controlmasters
-srw------- 2 user user 0 May 18 10:50 user@cn04:3222
+srw------- 2 user user 0 May 18 10:50 $USER@$NODE:$PORT
 ```
+
+In order to close all connections, use:
+
+```bash
+% ssh -O exit opencube
+```
+
+> Note: If you do not close the controlmaster connections, it may happen that your login container will continue to run. You can clean these up with `kubectl delete pod $podname`. 
+
 
 ## Security
 
