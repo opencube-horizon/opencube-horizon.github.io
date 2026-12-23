@@ -203,7 +203,3 @@ total 512
 ```
 
 > Note: If your login container has already been running when submitting the Volcano Job, then you may observe that in your login container, all files in the home-directory are now owned by group `1001`/`buildah`. This is due to the fact that the mechanism implementing `fsGroup` performs a `chown` on the volume prior to pod launch to the ID provided by `fsGroup`. The Volcano Job pod runs with `fsGroup: 1001`, which means a `chown` gets executed there. Since the volume is shared, these changes will be visible in your login container. To re-gain access, re-run the login container, triggering a new `chown` to your UID.
-
-## MPI-Operator
-
-TBD
