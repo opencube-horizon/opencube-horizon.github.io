@@ -1,2 +1,2 @@
-* [User Usage Guide](user/)
+* [Usage Guide](user/)
 <!-- * [Admin](admin/) -->
